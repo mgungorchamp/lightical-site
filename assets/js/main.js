@@ -40,7 +40,7 @@
        Public site key for the existing Cloudflare Turnstile widget.
        The secret key stays in the Apps Script properties, not in this file.
      ================================================ */
-  var CONTACT_ENDPOINT = '';
+  var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbygKrmJA9xB4CAAfUhtyvdBDpNFY2iuo7Beo3qUrUkxI8RVlOAn6_imyd7AWXS0msXk/exec';
   var TURNSTILE_SITEKEY = '0x4AAAAAAGoiskPKNBIJ1FwT';
   var TURNSTILE_ACTION = 'contact';
 

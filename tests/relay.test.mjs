@@ -418,7 +418,7 @@ test('the public site no longer contains the Google Form', function () {
   assert.match(html, /id="cf-turnstile"/);
   assert.match(html, /Turnstile/);
   assert.match(html, /cf-website/);
-  assert.match(js, /var CONTACT_ENDPOINT = '';/);
+  assert.match(js, /var CONTACT_ENDPOINT = 'https:\/\/script\.google\.com\/macros\/s\/AKfycbygKrmJA9xB4CAAfUhtyvdBDpNFY2iuo7Beo3qUrUkxI8RVlOAn6_imyd7AWXS0msXk\/exec';/);
   assert.match(js, /0x4AAAAAAGoiskPKNBIJ1FwT/);
   assert.match(js, /action: TURNSTILE_ACTION/);
   assert.match(js, /text\/plain;charset=utf-8/);

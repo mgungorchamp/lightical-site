@@ -73,16 +73,17 @@ function startServer() {
       let body = data;
       if (pathname === '/index.html') {
         const relay = url.searchParams.get('relay');
-        if (relay) {
+        const unset = url.searchParams.get('unset');
+        if (relay || unset) {
           body = Buffer.from(data.toString('utf8').replace(
             'src="/assets/js/main.js"',
-            'src="/assets/js/main.js?endpoint=' + encodeURIComponent(relay) + '"'
+            'src="/assets/js/main.js?endpoint=' + encodeURIComponent(relay || '') + '"'
           ));
         }
       }
-      if (pathname === '/assets/js/main.js' && url.searchParams.get('endpoint')) {
+      if (pathname === '/assets/js/main.js' && url.searchParams.has('endpoint')) {
         body = Buffer.from(data.toString('utf8').replace(
-          "var CONTACT_ENDPOINT = '';",
+          /var CONTACT_ENDPOINT = '[^']*';/,
           'var CONTACT_ENDPOINT = ' + JSON.stringify(url.searchParams.get('endpoint')) + ';'
         ));
       }
@@ -188,13 +189,13 @@ describe('contact form in the browser', { concurrency: 1 }, function () {
     const page = await newPage();
     const leaked = [];
     page.on('request', function (req) {
-      if (/docs\.google\.com|formResponse|example\.test/.test(req.url())) leaked.push(req.url());
+      if (/script\.google\.com|docs\.google\.com|formResponse|example\.test/.test(req.url())) leaked.push(req.url());
     });
     await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', function (route) {
       return route.fulfill({ status: 200, contentType: 'application/javascript', body: TURNSTILE_STUB });
     });
     try {
-      await page.goto('http://127.0.0.1:' + port + '/#contact', { waitUntil: 'domcontentloaded' });
+      await page.goto('http://127.0.0.1:' + port + '/?unset=1#contact', { waitUntil: 'domcontentloaded' });
       await page.locator('#cf-turnstile iframe').waitFor();
       const sitekey = await page.evaluate(function () { return window.__turnstile.options.sitekey; });
       assert.equal(sitekey, SITEKEY);
