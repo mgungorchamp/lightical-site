@@ -1,0 +1,11 @@
+{
+  "name": "lightical-site",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test tests/relay.test.mjs tests/form.browser.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}
