@@ -11,9 +11,9 @@
   --navy: #13294b;        /* wordmark */
   --navy-2: #2b3f5f;      /* body text */
   --muted: #4c5b72;       /* secondary text (tagline tone) */
-  --sky: #2aa8e8;         /* logo "A" chevron / mark top */
-  --sky-strong: #1769b8;  /* mark base: accessible blue for buttons and links */
-  --turquoise: #34d2ee;   /* mark highlight */
+  --sky: #2aa8e8;         /* accent blue for focus and highlights */
+  --sky-strong: #1769b8;  /* accessible blue for buttons and links */
+  --turquoise: #34d2ee;   /* highlight */
   --orange: #f6b860;      /* sun: sparing highlight */
   --orange-ink: #a85a07;  /* orange for small text, AA on white */
   --bg: #fbfaf7;          /* warm white */
@@ -67,8 +67,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-bottom: 1px solid var(--line);
 }
 .nav { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
-.brand img { height: 44px; width: auto; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 1; min-width: 0; max-width: 100%; }
+.brand img { height: 44px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
   display: inline-block; padding: 8px 14px; border-radius: 999px;
@@ -369,7 +369,7 @@ body.lightbox-open { overflow: hidden; }
 /* Footer */
 .site-footer { background: var(--card); border-top: 1px solid var(--line); padding: 56px 0 24px; font-size: .95rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
-.footer-brand img { width: 200px; margin-bottom: 12px; }
+.footer-brand img { width: 180px; height: auto; margin-bottom: 12px; }
 .footer-brand p { max-width: 36ch; color: var(--navy-2); font-weight: 560; }
 .footer-h { font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 10px; font-weight: 680; }
 .footer-col ul { display: grid; gap: 4px; }
@@ -400,6 +400,7 @@ body.lightbox-open { overflow: hidden; }
 @media (max-width: 860px) {
   :root { --header-h: 64px; }
   .brand img { height: 36px; }
+  .js .brand { max-width: calc(100% - 148px); }
   .js .nav-toggle {
     display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 620; font-size: .95rem;
     color: var(--navy); background: var(--white); border: 1.5px solid #c3cfdc; border-radius: 10px; padding: 9px 14px; cursor: pointer;
