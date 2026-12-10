@@ -30,6 +30,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/main.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
   <script type="application/ld+json">
   {
@@ -392,18 +393,20 @@
         </div>
 
         <div class="form-card">
-          <!-- Submits to Lightical's existing Google Form (formResponse endpoint).
-               Field ids: Name=entry.2005620554, Email=entry.1045781291, Phone=entry.1166974658 (unused), Comments=entry.839337160.
-               Organization is prefixed into Comments by /assets/js/main.js. Without JavaScript the form posts directly to Google. -->
-          <form id="contact-form" class="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdd-3sJUOmBPT5BagEqw4-WrahPjcqdedrp0uwc-gM8zDx_Fg/formResponse" method="POST" target="_blank">
+          <!-- Sent by /assets/js/main.js to CONTACT_ENDPOINT (the Apps Script web app).
+               The Google Form address is not in this page. Without JavaScript the form cannot send. -->
+          <form id="contact-form" class="contact-form" action="#contact" method="post" onsubmit="return false;">
+            <noscript>
+              <p class="form-status is-error">Please enable JavaScript to send this form.</p>
+            </noscript>
             <div class="field">
               <label for="cf-name">Name</label>
-              <input id="cf-name" name="entry.2005620554" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
+              <input id="cf-name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err">
               <p class="field-error" id="cf-name-err" hidden></p>
             </div>
             <div class="field">
               <label for="cf-email">Email</label>
-              <input id="cf-email" name="entry.1045781291" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err">
+              <input id="cf-email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err">
               <p class="field-error" id="cf-email-err" hidden></p>
             </div>
             <div class="field">
@@ -412,18 +415,23 @@
             </div>
             <div class="field">
               <label for="cf-message">Message</label>
-              <textarea id="cf-message" name="entry.839337160" rows="5" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
+              <textarea id="cf-message" rows="5" required maxlength="4000" aria-describedby="cf-message-err"></textarea>
               <p class="field-error" id="cf-message-err" hidden></p>
             </div>
             <div class="hp" aria-hidden="true">
               <label for="cf-website">Leave this field empty</label>
               <input id="cf-website" type="text" tabindex="-1" autocomplete="off">
             </div>
+            <div class="field">
+              <p id="cf-turnstile-label" class="turnstile-label">Please confirm you&rsquo;re a person</p>
+              <div id="cf-turnstile" aria-describedby="cf-turnstile-err"></div>
+              <p class="field-error" id="cf-turnstile-err" hidden></p>
+            </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-submit">Send Message <span aria-hidden="true">→</span></button>
             </div>
             <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
-            <p class="privacy-note" id="privacy">We use your details only to reply to you. Submissions are sent to and stored in Google Forms, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+            <p class="privacy-note" id="privacy">We use your details only to reply to you. Cloudflare Turnstile checks that a person sent this message. Submissions are stored in Lightical&rsquo;s Google account, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Cloudflare&rsquo;s Turnstile Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </form>
         </div>
       </div>
@@ -459,7 +467,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Lightical LLC. All rights reserved.</p>
-      <p>Privacy: this site sets no cookies and uses no analytics. Contact form submissions are stored in Google Forms, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      <p>Privacy: this site uses no analytics. The contact form loads Cloudflare Turnstile to block spam (<a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile privacy<span class="sr-only"> (opens in a new tab)</span></a>). Messages are stored in Lightical&rsquo;s Google account, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>.</p>
     </div>
   </footer>
 

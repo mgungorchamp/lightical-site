@@ -362,6 +362,9 @@ body.lightbox-open { overflow: hidden; }
 .form-status p + p { margin-top: 6px; font-weight: 450; }
 .form-status a { color: inherit; font-weight: 650; }
 .privacy-note { font-size: .86rem; color: var(--muted); margin: 16px 0 0; }
+.turnstile-label { font-weight: 620; color: var(--navy); margin: 0 0 8px; font-size: .97rem; }
+#cf-turnstile { min-height: 65px; max-width: 100%; }
+#cf-turnstile iframe { max-width: 100%; }
 
 /* Footer */
 .site-footer { background: var(--card); border-top: 1px solid var(--line); padding: 56px 0 24px; font-size: .95rem; }
