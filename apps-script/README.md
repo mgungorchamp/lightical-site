@@ -2,13 +2,15 @@
 
 The contact form on lightical.com used to post straight to a public Google Form. Bots can call that address without opening the site, so checks in the browser do not stop them.
 
-Messages now go to a small script in your Google account:
+Messages now go to a small script in the Google account **lighticalvt@gmail.com**:
 
 1. The browser asks Cloudflare Turnstile for a token (the widget on the form).
 2. The browser posts the message and the token to this script.
 3. The script checks the token with Cloudflare, rejects junk, then adds a row to a Google Sheet and/or emails you.
 
-GitHub Pages cannot run this check. The script can, and the messages stay in your Google account. A Cloudflare Worker could call Cloudflare, but it would still need a second login to write into your spreadsheet or Gmail. Apps Script already runs as you.
+GitHub Pages cannot run this check. The script can, and the messages stay in the lighticalvt@gmail.com Google account. A Cloudflare Worker could call Cloudflare, but it would still need a second login to write into that spreadsheet or Gmail. Apps Script already runs as lighticalvt@gmail.com.
+
+The live web app URL is `https://script.google.com/macros/s/AKfycbwNQqcgFCwtIq-4nMSi5i65AytQ-qCj9Fyt8yMiskyYjlL4HldB-aKbbMCYQqWGAqHO-Q/exec`. That is the value of `CONTACT_ENDPOINT`. Sign in as lighticalvt@gmail.com to change the script. A deployment under another account, including an older GuzelBoard account, gets a different URL, and the website keeps calling this one until `CONTACT_ENDPOINT` is updated.
 
 The Turnstile **site key** is in the website (it is public). The **secret key** stays in this script’s settings. Do not put the secret in the website, in this folder, or in email.
 
@@ -24,7 +26,7 @@ Until that address is pasted in, the form does not pretend the message was sent.
 
 You need:
 
-- The Google account that should own the messages (the same account you can open Gmail and Google Sheets with).
+- The Google account **lighticalvt@gmail.com**, which owns the script, the spreadsheet, and the notification mail.
 - The Turnstile **secret key** for the existing widget (site key `0x4AAAAAAGoiskPKNBIJ1FwT`).
 
 Get the secret:
@@ -80,7 +82,7 @@ Set both `SHEET_ID` and `NOTIFY_EMAIL` if you can. The sheet is the record. The 
 1. Go back to the code (the **Editor** icon, `< >`, in the left sidebar).
 2. In the toolbar, open the function menu (it may say `doGet` or `doPost`) and choose `checkConfiguration`.
 3. Click **Run**.
-4. Google will ask you to allow the script. Choose your account. If you see **Google hasn’t verified this app**, that is normal for a script you just wrote: click **Advanced**, then **Go to Lightical contact form (unsafe)**, then **Allow**. You are allowing your own script to email you, edit your spreadsheet, and contact Cloudflare.
+4. Google will ask you to allow the script. Choose **lighticalvt@gmail.com**. If you see **Google hasn’t verified this app**, that is normal for a script you just wrote: click **Advanced**, then **Go to Lightical contact form (unsafe)**, then **Allow**. You are allowing that account’s script to send its mail, edit its spreadsheet, and contact Cloudflare.
 5. Open **Execution log**. You should see something like:
 
    ```
@@ -99,7 +101,7 @@ The log must not show the secret itself, only that it is set. If a line says `MI
 1. Click **Deploy** → **New deployment**.
 2. Click the gear next to **Select type** and choose **Web app**.
 3. Description: `Lightical contact form`.
-4. **Execute as:** Me (your email).
+4. **Execute as:** Me (lighticalvt@gmail.com).
 5. **Who has access:** Anyone.
    (In older screens this is “Anyone, even anonymous”. Do not choose “Anyone with a Google account”. Visitors who are not logged in must be able to send a message, and that choice also breaks the form in the browser.)
 6. Click **Deploy**. Approve the permissions if asked again.
@@ -122,13 +124,13 @@ A brand-new deployment gets a new URL, and the website will still be calling the
 
 ## 6. Confirm a fake message is rejected
 
-This checks that the secret is in place and that junk is not written to the sheet. In a terminal, replace the URL with yours:
+This checks that the secret is in place and that junk is not written to the sheet. The address below is the lighticalvt@gmail.com deployment:
 
 ```bash
 curl -sL \
   -H 'Content-Type: text/plain;charset=utf-8' \
   --data '{"name":"Test","email":"test@example.com","organization":"","message":"This is a test message","website":"","cf-turnstile-response":"dummy"}' \
-  'https://script.google.com/macros/s/YOUR_ID/exec'
+  'https://script.google.com/macros/s/AKfycbwNQqcgFCwtIq-4nMSi5i65AytQ-qCj9Fyt8yMiskyYjlL4HldB-aKbbMCYQqWGAqHO-Q/exec'
 ```
 
 You want:
@@ -151,7 +153,7 @@ Opening the `/exec` URL in a browser should show the “only accepts contact for
 3. Put the `/exec` URL between the quotes:
 
    ```javascript
-   var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/YOUR_ID/exec';
+   var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNQqcgFCwtIq-4nMSi5i65AytQ-qCj9Fyt8yMiskyYjlL4HldB-aKbbMCYQqWGAqHO-Q/exec';
    ```
 
 4. Commit that change and push it to `main`. GitHub Pages updates the site from `main` a minute or two later.
